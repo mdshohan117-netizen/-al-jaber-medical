@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Al Jaber Medical Checkup Center - Medical report status lookup">
+  <title>Al Jaber Medical Checkup Center</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">AJ</div>
+    <div><div class="brand-name">AL JABER</div><div class="brand-sub">MEDICAL CHECKUP CENTER</div></div>
+  </div>
+  <button class="menu" id="menuBtn" aria-label="মেনু">☰</button>
+</header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">WELCOME TO</p>
+    <h1>Al Jaber Medical<br>Checkup Center</h1>
+    <p class="intro">বিদেশগামী কর্মীদের মেডিকেল রিপোর্টের অবস্থা সহজে ও নিরাপদে যাচাই করুন।</p>
+  </section>
+
+  <section class="lookup card">
+    <h2>Check Medical Report</h2>
+    <p class="muted">আপনার পাসপোর্ট নম্বর লিখুন।</p>
+    <form id="lookupForm">
+      <label for="passport">Passport Number</label>
+      <input id="passport" name="passport" autocomplete="off" maxlength="32" placeholder="যেমন: Z9807651" required>
+      <button class="primary" type="submit">রিপোর্ট দেখুন</button>
+    </form>
+    <div id="lookupMessage" class="message" role="status" aria-live="polite"></div>
+    <article id="report" class="report hidden">
+      <div class="report-top"><span>Medical Report</span><strong id="reportStatus"></strong></div>
+      <h3 id="reportName"></h3>
+      <p id="reportNote"></p>
+      <small id="reportUpdated"></small>
+    </article>
+    <p class="privacy">আপনার তথ্য নিরাপদ রাখতে পাসপোর্ট নম্বর ও জন্মতারিখ দুটিই প্রয়োজন।</p>
+  </section>
+
+  <section class="about">
+    <h2>Reliable Medical Checkup Service</h2>
+    <p>Al Jaber Medical Checkup Center-এ আপনাকে স্বাগতম। আপনার রিপোর্ট সংক্রান্ত সহায়তার জন্য আমাদের অফিসে যোগাযোগ করুন।</p>
+  </section>
+
+  <section class="admin card" id="admin">
+    <h2>Admin Panel</h2>
+    <p class="muted">শুধুমাত্র অনুমোদিত কর্মীদের জন্য।</p>
+    <form id="loginForm">
+      <label for="username">Admin Username</label><input id="username" required autocomplete="username">
+      <label for="password">Password</label><input id="password" type="password" required autocomplete="current-password">
+      <button class="secondary" type="submit">Admin Login</button>
+    </form>
+    <div id="adminMessage" class="message" role="status"></div>
+    <div id="dashboard" class="hidden">
+      <div class="dash-head"><h3>রিপোর্ট ব্যবস্থাপনা</h3><button id="logoutBtn" class="quiet">Logout</button></div>
+      <form id="addForm" class="add-form">
+        <label for="newPassport">Passport Number</label><input id="newPassport" required maxlength="32">
+        <label for="newName">নাম</label><input id="newName" required maxlength="100">
+        <label for="newStatus">Status</label>
+        <select id="newStatus"><option>Pending</option><option>Fit</option><option>Unfit</option></select>
+        <label for="newNote">নোট (ঐচ্ছিক)</label><textarea id="newNote" maxlength="500"></textarea>
+        <button class="primary" type="submit">রিপোর্ট যোগ করুন</button>
+      </form>
+      <div id="reportList" class="report-list"></div>
+    </div>
+  </section>
+</main>
+<footer>© <span id="year"></span> Al Jaber Medical Checkup Center</footer>
+<script src="/app.js" defer></script>
+</body>
+</html>
